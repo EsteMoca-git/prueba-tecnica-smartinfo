@@ -1,0 +1,685 @@
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root {
+    --primary: #0b5fc6;
+    --primary-dark: #084b9c;
+
+    --danger: #d92d2d;
+    --danger-dark: #b42323;
+
+    --success: #18794e;
+    --success-bg: #e9f8f0;
+
+    --error: #c62828;
+    --error-bg: #fff0f0;
+
+    --text: #172033;
+    --text-secondary: #64748b;
+
+    --background: #f4f7fb;
+    --white: #ffffff;
+
+    --border: #dbe3ee;
+    --border-light: #e8edf4;
+
+    --shadow: 0 8px 25px rgba(15, 23, 42, 0.07);
+
+    --radius: 12px;
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.app-header {
+    width: 100%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.header-container {
+    width: min(1400px, 92%);
+    min-height: 90px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+
+    text-decoration: none;
+
+    flex-shrink: 0;
+}
+
+.brand-logo {
+    display: block;
+
+    width: 150px;
+    height: auto;
+
+    object-fit: contain;
+}
+
+.header-info {
+    text-align: right;
+}
+
+.header-info h1 {
+    margin: 0;
+
+    font-size: 1.45rem;
+    line-height: 1.2;
+
+    font-weight: 750;
+
+    color: var(--text);
+}
+
+.header-info p {
+    margin: 6px 0 0;
+
+    color: var(--text-secondary);
+
+    font-size: 0.95rem;
+}
+
+
+/* =========================================================
+   PÁGINA
+========================================================= */
+
+.contactos-page {
+    width: min(1400px, 92%);
+    margin: 0 auto;
+
+    padding: 48px 0 70px;
+}
+
+
+/* =========================================================
+   TÍTULO PRINCIPAL
+========================================================= */
+
+.contactos-page > h1 {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+
+    font-weight: 800;
+}
+
+.subtitle {
+    margin: 12px 0 35px;
+
+    color: var(--text-secondary);
+
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   TARJETA DEL FORMULARIO
+========================================================= */
+
+.form-card {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    padding: 30px;
+}
+
+.form-card h2 {
+    margin: 0 0 26px;
+
+    color: var(--text);
+
+    font-size: 1.35rem;
+}
+
+
+/* =========================================================
+   FORMULARIO
+========================================================= */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+.form-group {
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+
+    color: var(--text);
+
+    font-size: 0.95rem;
+    font-weight: 650;
+}
+
+.form-group input {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    min-height: 52px;
+
+    padding: 0 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--white);
+
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 1rem;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+.form-group input:hover {
+    border-color: #b9c5d5;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(11, 95, 198, 0.13);
+}
+
+.form-group input[aria-invalid="true"] {
+    border-color: var(--error);
+
+    box-shadow:
+        0 0 0 3px rgba(198, 40, 40, 0.08);
+}
+
+
+/* =========================================================
+   ERRORES DE CAMPOS
+========================================================= */
+
+.error-text {
+    display: block;
+
+    margin-top: 8px;
+
+    color: var(--error);
+
+    font-size: 0.88rem;
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   BOTÓN PRINCIPAL
+========================================================= */
+
+.btn-primary {
+    margin-top: 28px;
+
+    min-height: 48px;
+
+    padding: 0 24px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: var(--primary);
+
+    color: var(--white);
+
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+
+    box-shadow:
+        0 5px 14px rgba(11, 95, 198, 0.22);
+
+    transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn-primary:disabled {
+    opacity: 0.65;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   MENSAJES GENERALES
+========================================================= */
+
+.success-message,
+.error-message {
+    margin-top: 18px;
+
+    padding: 14px 18px;
+
+    border-radius: 9px;
+
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.success-message {
+    color: var(--success);
+
+    background: var(--success-bg);
+
+    border: 1px solid #b7e4cd;
+}
+
+.error-message {
+    color: var(--error);
+
+    background: var(--error-bg);
+
+    border: 1px solid #f2b8b8;
+}
+
+
+/* =========================================================
+   SECCIÓN CONTACTOS
+========================================================= */
+
+.contacts-section {
+    margin-top: 42px;
+}
+
+.contacts-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-bottom: 18px;
+}
+
+.contacts-header h2 {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 1.5rem;
+}
+
+.contacts-header input {
+    width: min(360px, 100%);
+
+    min-height: 46px;
+
+    box-sizing: border-box;
+
+    padding: 0 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--white);
+
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 0.95rem;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.contacts-header input:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(11, 95, 198, 0.13);
+}
+
+
+/* =========================================================
+   ESTADOS
+========================================================= */
+
+.loading-message,
+.empty-message {
+    margin: 20px 0;
+
+    padding: 18px;
+
+    color: var(--text-secondary);
+
+    text-align: center;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+}
+
+
+/* =========================================================
+   TABLA
+========================================================= */
+
+.table-container {
+    width: 100%;
+
+    overflow-x: auto;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 850px;
+}
+
+thead {
+    background: #f8fafc;
+}
+
+th {
+    padding: 17px 18px;
+
+    color: #334155;
+
+    border-bottom: 1px solid var(--border);
+
+    font-size: 0.85rem;
+    font-weight: 750;
+
+    text-align: left;
+
+    white-space: nowrap;
+}
+
+td {
+    padding: 17px 18px;
+
+    color: var(--text);
+
+    border-bottom: 1px solid var(--border-light);
+
+    font-size: 0.92rem;
+
+    vertical-align: middle;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+
+/* =========================================================
+   BOTÓN ELIMINAR
+========================================================= */
+
+.btn-delete {
+    min-height: 40px;
+
+    padding: 0 16px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--danger);
+
+    color: var(--white);
+
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.15s ease,
+        opacity 0.2s ease;
+}
+
+.btn-delete:hover:not(:disabled) {
+    background: var(--danger-dark);
+
+    transform: translateY(-1px);
+}
+
+.btn-delete:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn-delete:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .header-container {
+        min-height: 80px;
+    }
+
+    .brand-logo {
+        width: 125px;
+    }
+
+    .header-info h1 {
+        font-size: 1.2rem;
+    }
+
+    .header-info p {
+        font-size: 0.85rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contacts-header {
+        align-items: stretch;
+
+        flex-direction: column;
+    }
+
+    .contacts-header input {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - MÓVIL
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .header-container {
+        width: 90%;
+
+        min-height: auto;
+
+        padding: 16px 0;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 12px;
+    }
+
+    .brand-logo {
+        width: 115px;
+    }
+
+    .header-info {
+        text-align: left;
+    }
+
+    .header-info h1 {
+        font-size: 1.15rem;
+    }
+
+    .header-info p {
+        margin-top: 4px;
+
+        font-size: 0.82rem;
+    }
+
+    .contactos-page {
+        width: 90%;
+
+        padding-top: 32px;
+        padding-bottom: 45px;
+    }
+
+    .contactos-page > h1 {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        margin-bottom: 28px;
+
+        font-size: 0.95rem;
+    }
+
+    .form-card {
+        padding: 22px 18px;
+    }
+
+    .form-card h2 {
+        font-size: 1.2rem;
+    }
+
+    .form-grid {
+        gap: 18px;
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+
+    .contacts-section {
+        margin-top: 32px;
+    }
+
+    .contacts-header h2 {
+        font-size: 1.3rem;
+    }
+
+    table {
+        min-width: 800px;
+    }
+
+}
+
+
+/* =========================================================
+   ACCESIBILIDAD
+========================================================= */
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(11, 95, 198, 0.35);
+
+    outline-offset: 2px;
+}
+
